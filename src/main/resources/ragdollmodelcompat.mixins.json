@@ -1,0 +1,39 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.serinasya.ragdollmodelcompat.mixin",
+  "plugin": "dev.serinasya.ragdollmodelcompat.MixinSelector",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SubLevelMixin",
+    "SubLevelContainerMixin",
+    "SubLevelHoldingChunkMapMixin",
+    "SubLevelEntityCollisionMixin",
+    "SableCompanionMixin",
+    "EntitySearchMixin",
+    "SightMixin",
+    "EntityThroughMixin",
+    "PathNavigationMixin",
+    "GroundPathNavigationMixin",
+    "MobRagdollAssemblyMixin",
+    "MobImpactMixin"
+  ],
+  "client": [
+    "RagdollPartRendererMixin",
+    "PlayerRendererProbeMixin",
+    "NameTagSuppressMixin",
+    "SableRenderPlayerMixin",
+    "EntityVehicleMixin",
+    "EpicFightMotionMixin",
+    "PlayerModelLimbMixin",
+    "MobRagdollExtractorMixin",
+    "MobRagdollRendererMixin",
+    "ParticleMixin",
+    "EntityLightMixin",
+    "MobRagdollReflectionMixin",
+    "MobRagdollModelPartsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

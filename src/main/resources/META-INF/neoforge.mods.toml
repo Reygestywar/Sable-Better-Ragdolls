@@ -1,0 +1,53 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="ragdollmodelcompat"
+version="${version}"
+displayName="[Sable] Better Ragdolls: YSM & Figura"
+authors="Serinasya"
+credits="Built for Sable Ragdolls by Leonardoinc22, Yes Steve Model and Figura."
+description='''
+Keeps your Yes Steve Model character or Figura avatar when Sable: Ragdolls throws you around, with head, arms and legs following the fall.
+Also keeps big ragdoll crowds smooth.
+Characters need it on the client, crowds on the server or LAN host.
+'''
+
+[[mixins]]
+config="ragdollmodelcompat.mixins.json"
+
+[[dependencies.ragdollmodelcompat]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ragdollmodelcompat]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.ragdollmodelcompat]]
+modId="sable_player_ragdoll"
+type="required"
+versionRange="[0.6.9,0.9)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.ragdollmodelcompat]]
+modId="yes_steve_model"
+type="optional"
+versionRange="[2.6,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.ragdollmodelcompat]]
+modId="figura"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"

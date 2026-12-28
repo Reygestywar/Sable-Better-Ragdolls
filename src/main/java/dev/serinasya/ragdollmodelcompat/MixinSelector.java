@@ -11,8 +11,11 @@ public final class MixinSelector implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String target, String mixin) {
         return switch (mixin.substring(mixin.lastIndexOf('.') + 1)) {
             case "RagdollPartRendererMixin", "PlayerRendererProbeMixin", "NameTagSuppressMixin", "SableRenderPlayerMixin",
-                    "EntityVehicleMixin", "PlayerModelLimbMixin" -> Installed.PLAYER_MODELS;
-            case "EpicFightMotionMixin" -> Installed.PLAYER_MODELS && Installed.EPIC_FIGHT;
+                    "EntityVehicleMixin", "PlayerModelLimbMixin", "LevelRendererMixin" -> Installed.PLAYER_MODELS;
+            case "FiguraTickMixin" -> Installed.FIGURA;
+            case "IrisShadowMixin" -> Installed.IRIS;
+            case "EpicFightMotionMixin", "EpicFightLookMixin" -> Installed.PLAYER_MODELS && Installed.EPIC_FIGHT;
+            case "EntityTextureMixin", "MushroomLayerMixin", "WolfCollarLayerMixin" -> Installed.EMF && !Installed.EMF_COMPAT;
             default -> true;
         };
     }

@@ -3,6 +3,7 @@ package dev.serinasya.ragdollmodelcompat.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.leo.sableplayerragdoll.mob.api.MobRagdollLaunchOptions;
+import dev.serinasya.ragdollmodelcompat.load.EmptyPieces;
 import dev.serinasya.ragdollmodelcompat.load.LaunchQueue;
 import dev.serinasya.ragdollmodelcompat.load.MobLimit;
 import java.util.List;
@@ -24,6 +25,6 @@ public abstract class MobRagdollAssemblyMixin {
 
     @WrapMethod(method = "consumePendingLaunch", require = 0)
     private static boolean rmc$spread(ServerLevel level, LivingEntity entity, List<?> parts, Operation<Boolean> original) {
-        return LaunchQueue.submit(entity, () -> original.call(level, entity, parts));
+        return LaunchQueue.submit(entity, () -> original.call(level, entity, EmptyPieces.without(parts)));
     }
 }

@@ -18,6 +18,7 @@ public final class LimbPose {
         final EnumMap<BodyPart, Long> seen = new EnumMap<>(BodyPart.class);
         final EnumMap<BodyPart, Limb> limbs = new EnumMap<>(BodyPart.class);
         final Quaternionf neck = new Quaternionf();
+        Bends last;
         long drawnAt;
     }
 
@@ -54,9 +55,14 @@ public final class LimbPose {
         Quaternionf head = JointLimits.neck(relative(p, BodyPart.HEAD, gameTime));
         if (start) p.neck.set(head);
         else p.neck.slerp(head, Limb.ease(seconds, Limb.LAG));
-        return new Bends(new Quaternionf(p.neck), bend(p, BodyPart.LEFT_ARM, gameTime, seconds),
+        return p.last = new Bends(new Quaternionf(p.neck), bend(p, BodyPart.LEFT_ARM, gameTime, seconds),
                 bend(p, BodyPart.RIGHT_ARM, gameTime, seconds), bend(p, BodyPart.LEFT_LEG, gameTime, seconds),
                 bend(p, BodyPart.RIGHT_LEG, gameTime, seconds));
+    }
+
+    public static Bends last(UUID owner, long gameTime) {
+        Parts p = PARTS.get(owner);
+        return p == null || !fresh(p, BodyPart.TORSO, gameTime) ? null : p.last;
     }
 
     private static Quaternionf bend(Parts p, BodyPart part, long gameTime, float seconds) {

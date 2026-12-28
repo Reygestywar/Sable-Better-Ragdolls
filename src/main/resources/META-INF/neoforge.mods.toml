@@ -1,17 +1,21 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT"
+issueTrackerURL="https://github.com/Reygestywar/Sable-Better-Ragdolls/issues"
 
 [[mods]]
 modId="ragdollmodelcompat"
 version="${version}"
 displayName="[Sable] Better Ragdolls: YSM & Figura"
+logoFile="logo.png"
+displayURL="https://modrinth.com/mod/sable-better-ragdolls"
 authors="Serinasya"
-credits="Built for Sable Ragdolls by Leonardoinc22, Yes Steve Model and Figura."
+credits="Built for Sable Ragdolls by Leonardoinc22, Yes Steve Model and Figura. Icon: fox from Yes Steve Model (CC BY-NC-SA 4.0), makers listed on the mod page."
 description='''
 Keeps your Yes Steve Model character or Figura avatar when Sable: Ragdolls throws you around, with head, arms and legs following the fall.
+Mobs fall in one piece with Fresh Animations and modded armor, and get up again.
 Also keeps big ragdoll crowds smooth.
-Characters need it on the client, crowds on the server or LAN host.
+Best on both the client and the server or LAN host.
 '''
 
 [[mixins]]

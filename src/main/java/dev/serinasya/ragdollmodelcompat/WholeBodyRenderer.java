@@ -3,6 +3,7 @@ package dev.serinasya.ragdollmodelcompat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.leo.sableplayerragdoll.block.entity.RagdollPartBlockEntity;
+import dev.serinasya.ragdollmodelcompat.compat.LookHider;
 import dev.serinasya.ragdollmodelcompat.compat.YsmPoser;
 import java.util.HashMap;
 import java.util.Map;
@@ -25,6 +26,7 @@ public final class WholeBodyRenderer {
     private record Decision(Provider provider, long tick) {}
 
     public static boolean drawing;
+    public static boolean shadowPass;
     public static Entity hideVehicleOf;
     public static boolean sableHandlerSkipped;
 
@@ -43,6 +45,7 @@ public final class WholeBodyRenderer {
         LimbPose.forgetAll();
         ProviderDetector.forgetAll();
         YsmPoser.forgetAll();
+        LookHider.forgetAll();
     }
 
     public static void handle(RagdollPartBlockEntity be, float partialTick, PoseStack ps,
@@ -60,7 +63,7 @@ public final class WholeBodyRenderer {
             }
             UUID id = be.skinProfile().getId();
             long now = mc.level.getGameTime();
-            LimbPose.record(id, be.bodyPart(), ps.last().pose(), now);
+            if (!shadowPass) LimbPose.record(id, be.bodyPart(), ps.last().pose(), now);
             Long until = BLOCKED_UNTIL.get(id);
             if (until != null && now < until) return;
             Player p = mc.level.getPlayerByUUID(id);
@@ -69,7 +72,8 @@ public final class WholeBodyRenderer {
             if (player == mc.player && ClientConfig.KEEP_VANILLA_IN_FIRST_PERSON.get()
                     && mc.options.getCameraType() == CameraType.FIRST_PERSON) return;
             Decision d = MEMO.get(id);
-            if (d == null || d.tick() != now) {
+            if (shadowPass && d == null) return;
+            if (!shadowPass && (d == null || d.tick() != now)) {
                 d = new Decision(ProviderDetector.detect(mc, player, partialTick, light), now);
                 MEMO.put(id, d);
             }
@@ -85,6 +89,7 @@ public final class WholeBodyRenderer {
         try {
             drawWholeBody(mc, player, provider, partialTick, ps, buffer, light);
         } catch (Throwable t) {
+            if (shadowPass) throw t;
             RagdollModelCompatCommon.LOG.error("Whole-body draw failed for {}, back to the vanilla ragdoll for 20 seconds",
                     player.getGameProfile().getName(), t);
             BLOCKED_UNTIL.put(player.getUUID(), mc.level.getGameTime() + 400L);
@@ -111,15 +116,17 @@ public final class WholeBodyRenderer {
         boolean hitboxes = d.shouldRenderHitBoxes();
         long now = mc.level.getGameTime();
         LimbPose.Bends limbs = null;
+        LookHider.Look look = null;
         drawing = true;
         sableHandlerSkipped = false;
         try {
             player.setInvisible(false);
             if (ClientConfig.STANDING_POSE.get()) hideVehicleOf = player;
             if (ClientConfig.LIMB_POSE.get() && !limbPoseBroken) {
-                limbs = LimbPose.bends(player.getUUID(), now);
+                limbs = shadowPass ? LimbPose.last(player.getUUID(), now) : LimbPose.bends(player.getUUID(), now);
                 LimbPose.applying = limbs;
                 LimbPose.applyTo = player.getUUID();
+                look = LookHider.hide(player);
             }
             MultiBufferSource drawInto = buffer;
             if (provider == Provider.YSM && limbs != null) drawInto = YsmPoser.begin(player, limbs, now, buffer);
@@ -137,6 +144,7 @@ public final class WholeBodyRenderer {
             d.render(player, 0.0, 0.0, 0.0, yaw, partialTick, ps, drawInto, light);
         } finally {
             YsmPoser.end();
+            if (look != null) look.show();
             hideVehicleOf = null;
             LimbPose.applying = null;
             LimbPose.applyTo = null;

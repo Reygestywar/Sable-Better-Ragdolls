@@ -4,14 +4,18 @@ Got blown up and turned back into Steve? With this mod you keep your Yes Steve M
 
 Addon for [Sable: Ragdolls](https://modrinth.com/mod/sable-ragdolls) and [Ragdoll Reactions](https://modrinth.com/mod/ragdoll-reactions), NeoForge 1.21.1.
 
+Download: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/sable-better-ragdolls-ysm-figura) | [Modrinth](https://modrinth.com/mod/sable-better-ragdolls)
+
 ![Without and with Better Ragdolls](https://cdn.modrinth.com/data/fwsU0E55/images/6ecdaa3796c90fecbe7a1c770f0d10675856112b.png)
 
 ## What it does
 - Your own character gets thrown, and its head, arms and legs follow the fall
 - Works per player, so Yes Steve Model and Figura can be mixed on one server
+- Mobs stay in one piece with Fresh Animations and its add-ons, and get up again
+- Modded armor stays where it belongs when a mob falls
 - Much less lag when a blast throws a big crowd. In a test with 150 zombies and TNT, the lowest FPS went from about 5 to over 60
 - You can turn off the domino effect or limit how many mobs ragdoll at once
-- Fixes a server crash with Sable: Ragdolls 0.8.1 (`Body has been removed`)
+- Fixes two server crashes: `Body has been removed` with Sable: Ragdolls 0.8.1, and getting blown up while riding a horse
 
 ![Yes Steve Model and Figura in the same blast](https://cdn.modrinth.com/data/fwsU0E55/images/8b27cecbe3bc95dbbe1f17fc668b54f265d3fb1a.png)
 
@@ -21,17 +25,20 @@ Addon for [Sable: Ragdolls](https://modrinth.com/mod/sable-ragdolls) and [Ragdol
 - [Sable: Ragdolls](https://modrinth.com/mod/sable-ragdolls) 0.6.9 to 0.8.x, and [Sable](https://modrinth.com/mod/sable)
 - [Ragdoll Reactions](https://modrinth.com/mod/ragdoll-reactions), otherwise explosions and falls don't ragdoll anyone
 - [Yes Steve Model](https://modrinth.com/mod/yes-steve-model) 2.6+ or [Figura](https://modrinth.com/mod/figura) for a custom character
+- Fresh Animations still needs [Entity Model Features](https://modrinth.com/mod/entity-model-features) and [Entity Texture Features](https://modrinth.com/mod/entitytexturefeatures), this mod doesn't replace them
 
-The characters need it on the client, the crowd fixes need it on the server. Both is best. Friends only see your character if they have this mod and the same model mod.
+Characters and mob looks need it on the client, crowd fixes and getting up need it on the server. Both is best. Friends only see your character if they have this mod and the same model mod.
 
 ## Good to know
 - Press F5 to see yourself, first person keeps the vanilla body
 - Elbows and knees stay straight, and legs can poke through long skirts
 - Characters with unusual bone names stay stiff
+- Really big avatars, like ones with ship guns on their back, sink into the ground a bit. The ragdoll is still player sized
 - Epic Fight with Yes Steve Model needs epicysm, or the game crashes even without this mod. With epicysm your character stays stiff
 - Figura players on a server with Yes Steve Model need `/ysm model disable <player> true`
-- Mobs with Fresh Animations can still have missing parts or blue glass, a fix is planned for 1.0.1
-- Shaders work, but ragdolls have no shadow
+- Mobs lie there in their vanilla shape and go back to Fresh Animations when they get up
+- Mobs from other mods aren't covered yet
+- With Iris shaders, ragdolls have no shadow by default. Turn on Shader Shadows in the config if you want one for ragdolled players
 - Not tested yet on moving ships and contraptions, or over real internet
 
 Settings are in the mod list under Config. On a weak PC, try a limit of 20 mobs.
@@ -48,16 +55,18 @@ Every player has their own.
 
 | Option | Default | Range | Effect |
 |---|---|---|---|
-| `general.enabled` | `true` | true / false | Turns the custom characters on or off. The crowd settings have their own file |
-| `general.debugLog` | `false` | true / false | Writes to the log which model was found for each player. Only needed for bug reports |
+| `general.enabled` | `true` | true / false | Turns the custom characters and the mob model fixes on or off. The crowd settings have their own file |
+| `general.debugLog` | `false` | true / false | Writes to the log which model was found for each player and how mobs fall. Only needed for bug reports |
 | `players.yesSteveModel` | `true` | true / false | Show Yes Steve Model characters on ragdolls |
 | `players.figura` | `true` | true / false | Show Figura avatars on ragdolls |
 | `players.keepVanillaInFirstPerson` | `true` | true / false | In first person your own ragdoll keeps the vanilla body. `false` can put the camera inside the head of your model |
 | `players.standingPose` | `true` | true / false | `true`: the model lies straight. `false`: it is drawn in the sitting pose |
 | `players.limbPose` | `true` | true / false | `true`: head, arms and legs follow the ragdoll. `false`: the model falls as one stiff piece |
+| `players.shaderShadows` | `false` | true / false | Ragdolled players cast a shadow with Iris shaders. Costs some FPS while somebody is ragdolled |
 | `players.probeIntervalTicks` | `100` | 20 to 1200 | How often a player is checked for a changed Yes Steve Model character. 20 ticks are 1 second |
 | `players.yOffset` | `0.0` | -2.0 to 2.0 | Moves the model up or down, in blocks |
 | `players.scale` | `1.0` | 0.1 to 3.0 | Size of the model on the ragdoll |
+| `mobs.fixMobModels` | `true` | true / false | Fixes ragdolled mobs with Fresh Animations and other packs that change mob models. Does nothing without Entity Model Features |
 
 ### Mob ragdolls: `config/ragdollmodelcompat-common.toml`
 The file of the server or LAN host counts. In singleplayer that is your own.
